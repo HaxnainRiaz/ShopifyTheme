@@ -1,0 +1,107 @@
+<div class="product-page">
+  <div class="product-page__content">
+    <nav class="product-page__breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a> / 
+      <a href="{{ routes.collections_url }}">Shop</a> / 
+      <span>{{ product.title }}</span>
+    </nav>
+    
+    <div class="product-page__main">
+      <div class="product-page__gallery">
+        <div class="product-page__main-image">
+          <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | escape }}" id="main-product-image" loading="eager">
+        </div>
+        {% if product.images.size > 1 %}
+          <div class="product-page__thumbnails">
+            {% for image in product.images %}
+              <div class="product-page__thumbnail {% if forloop.first %}active{% endif %}" onclick="document.getElementById('main-product-image').src = '{{ image | image_url: width: 800 }}'; document.querySelectorAll('.product-page__thumbnail').forEach(t => t.classList.remove('active')); this.classList.add('active');">
+                <img src="{{ image | image_url: width: 165 }}" alt="{{ image.alt | escape }}">
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      
+      <div class="product-page__info">
+        <div class="product-page__tags">
+          {% for tag in product.tags %}
+            {% render 'badge', text: tag, variant: 'secondary' %}
+          {% endfor %}
+        </div>
+        
+        <h1 class="product-page__title">{{ product.title }}</h1>
+        
+        <div class="product-page__price">
+          {{ product.price | money }}
+          {% if product.compare_at_price > product.price %}
+            <span class="product-page__compare-price">{{ product.compare_at_price | money }}</span>
+          {% endif %}
+        </div>
+        
+        {% if product.description != blank %}
+          <p class="product-page__description">{{ product.description | strip_html | truncatewords: 30 }}</p>
+        {% endif %}
+        
+        <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="product-form">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          
+          <div class="product-page__quantity-wrapper">
+            <label class="product-page__quantity-label">Quantity:</label>
+            <div class="quantity-selector">
+              <button type="button" onclick="if(parseInt(document.getElementById('quantity').value) > 1) document.getElementById('quantity').value = parseInt(document.getElementById('quantity').value) - 1">-</button>
+              <span class="quantity-selector__value">
+                <input type="number" id="quantity" name="quantity" value="1" min="1" style="width: 3rem; text-align: center; border: none; outline: none;">
+              </span>
+              <button type="button" onclick="document.getElementById('quantity').value = parseInt(document.getElementById('quantity').value) + 1">+</button>
+            </div>
+          </div>
+          
+          <div class="product-page__actions">
+            <button type="submit" class="button button--primary button--lg button--full-width">
+              Add to Cart
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    {% if product.description != blank %}
+      <div class="product-page__tabs">
+        <div class="product-page__tabs-header">
+          <button class="product-page__tab-button active" onclick="showTab('description')">Description</button>
+          <button class="product-page__tab-button" onclick="showTab('details')">Details</button>
+        </div>
+        <div id="tab-description" class="product-page__tab-content active">
+          <p>{{ product.description }}</p>
+        </div>
+        <div id="tab-details" class="product-page__tab-content">
+          <p>Product details and specifications.</p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+function showTab(tabName) {
+  document.querySelectorAll('.product-page__tab-content').forEach(tab => tab.classList.remove('active'));
+  document.querySelectorAll('.product-page__tab-button').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  event.target.classList.add('active');
+}
+
+document.getElementById('product-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  fetch(window.routes.cart_add_url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      items: [{
+        id: {{ product.selected_or_first_available_variant.id }},
+        quantity: parseInt(document.getElementById('quantity').value)
+      }]
+    })
+  }).then(() => window.location.href = window.routes.cart_url);
+});
+</script>
+

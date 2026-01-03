@@ -1,0 +1,50 @@
+{% paginate collection.products by 16 %}
+  <div class="shop-page">
+    <div class="shop-page__content">
+      <aside class="shop-page__filters" id="shop-filters">
+        <div class="shop-page__filters-card">
+          <h3 class="shop-page__filters-title">Category</h3>
+          <div class="shop-page__filter-buttons">
+            <a href="/collections/all" class="shop-page__filter-button {% if collection.handle == 'all' %}active{% endif %}">All</a>
+            {% for collection in collections %}
+              <a href="{{ collection.url }}" class="shop-page__filter-button {% if collection.handle == collection.handle %}active{% endif %}">{{ collection.title }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+      
+      <div class="shop-page__products">
+        <div class="shop-page__header">
+          <button class="shop-page__filter-toggle" onclick="document.getElementById('shop-filters').classList.toggle('active')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            Filters
+          </button>
+          
+          <select class="shop-page__sort" onchange="window.location = this.value">
+            <option value="{{ collection.url }}?sort_by=best-selling">Recommended</option>
+            <option value="{{ collection.url }}?sort_by=price-ascending">Price: Low to High</option>
+            <option value="{{ collection.url }}?sort_by=price-descending">Price: High to Low</option>
+            <option value="{{ collection.url }}?sort_by=created-descending">Newest</option>
+          </select>
+        </div>
+        
+        {% render 'section-heading', title: collection.title, subtitle: 'Discover our complete collection of organic beauty essentials', align: 'left' %}
+        
+        <div class="products-grid products-grid--3-col">
+          {% for product in collection.products %}
+            {% render 'product-card', product: product %}
+          {% endfor %}
+        </div>
+        
+        {% if paginate.pages > 1 %}
+          <div style="margin-top: 3rem; text-align: center;">
+            {{ paginate | default_pagination }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endpaginate %}
+

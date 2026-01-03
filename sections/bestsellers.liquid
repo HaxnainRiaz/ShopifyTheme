@@ -1,21 +1,18 @@
-<div class="section-{{ section.id }}-padding">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 bg-white">
+<div class="home-section home-section--white">
+  <div class="home-section__content">
     {% render 'section-heading', title: section.settings.title, subtitle: section.settings.subtitle %}
     
     {%- assign collection = collections[section.settings.collection] | default: collections.all -%}
-    {%- assign products_to_show = section.settings.products_to_show | default: 4 -%}
     
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {%- for product in collection.products limit: products_to_show -%}
+    <div class="products-grid">
+      {%- for product in collection.products limit: section.settings.products_to_show -%}
         {% render 'product-card', product: product %}
       {%- endfor -%}
     </div>
     
     {% if section.settings.show_view_all %}
-      <div class="text-center mt-12">
-        <a href="{{ collection.url }}" class="inline-flex items-center justify-center px-8 py-4 border-2 border-primary text-primary font-medium rounded-xl hover:bg-primary hover:text-white transition-colors">
-          View All Products
-        </a>
+      <div style="text-align: center; margin-top: 3rem;">
+        <a href="{{ collection.url }}" class="button button--outline button--lg">View All Products</a>
       </div>
     {% endif %}
   </div>
@@ -24,8 +21,6 @@
 {% schema %}
 {
   "name": "Bestsellers",
-  "tag": "section",
-  "class": "section",
   "settings": [
     {
       "type": "text",
@@ -51,20 +46,18 @@
       "max": 12,
       "step": 1,
       "default": 4,
-      "label": "Maximum products to show"
+      "label": "Products to show"
     },
     {
       "type": "checkbox",
       "id": "show_view_all",
-      "default": true,
-      "label": "Show 'View all' button"
+      "label": "Show 'View all' button",
+      "default": true
     }
   ],
-  "presets": [
-    {
-      "name": "Bestsellers"
-    }
-  ]
+  "presets": [{
+    "name": "Bestsellers"
+  }]
 }
 {% endschema %}
 

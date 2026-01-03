@@ -1,0 +1,67 @@
+<div class="home-section home-section--white">
+  <div class="home-section__content">
+    {% render 'section-heading', title: section.settings.title, subtitle: section.settings.subtitle %}
+    
+    <div class="ingredient-grid">
+      {%- for block in section.blocks -%}
+        <div class="ingredient-card" style="background-color: {{ block.settings.background_color | default: '#FEE2E2' }};" {{ block.shopify_attributes }}>
+          <div class="ingredient-card__background" style="background-color: {{ block.settings.background_color | default: '#FEE2E2' }};"></div>
+          <div class="ingredient-card__content">
+            <h3 class="ingredient-card__name">{{ block.settings.name }}</h3>
+            <p class="ingredient-card__benefit">{{ block.settings.benefit }}</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ingredient Spotlight",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Ingredient Spotlight"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Discover the natural power behind our products"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Ingredient name",
+          "default": "Rosehip Oil"
+        },
+        {
+          "type": "text",
+          "id": "benefit",
+          "label": "Benefit",
+          "default": "Rich in vitamin C and antioxidants"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background color",
+          "default": "#FEE2E2"
+        }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Ingredient Spotlight"
+  }]
+}
+{% endschema %}
+

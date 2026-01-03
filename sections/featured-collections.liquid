@@ -1,28 +1,27 @@
-<div class="section-{{ section.id }}-padding">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 bg-neutral-offwhite">
+<div class="home-section home-section--offwhite">
+  <div class="home-section__content">
     {% render 'section-heading', title: section.settings.title, subtitle: section.settings.subtitle %}
     
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="featured-collections-grid">
       {%- for collection in collections limit: 4 -%}
-        <a href="{{ collection.url }}" class="group relative aspect-[4/5] rounded-2xl overflow-hidden cursor-pointer">
+        <a href="{{ collection.url }}" class="featured-collection-card">
           {% if collection.featured_image %}
-            <img
-              src="{{ collection.featured_image | image_url: width: 500 }}"
-              alt="{{ collection.title | escape }}"
-              class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
-              loading="lazy"
-            >
+            <img src="{{ collection.featured_image | image_url: width: 500 }}" alt="{{ collection.title | escape }}" loading="lazy">
           {% else %}
-            {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {{ 'collection-1' | placeholder_svg_tag }}
           {% endif %}
-          <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
-          <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
-            <h3 class="font-serif text-2xl mb-2">{{ collection.title }}</h3>
+          <div class="featured-collection-card__overlay"></div>
+          <div class="featured-collection-card__content">
+            <h3 class="featured-collection-card__title">{{ collection.title }}</h3>
             {% if collection.description != blank %}
-              <p class="text-sm text-white/80 mb-2">{{ collection.description | strip_html | truncatewords: 10 }}</p>
+              <p class="featured-collection-card__description">{{ collection.description | strip_html | truncatewords: 10 }}</p>
             {% endif %}
-            <p class="text-sm font-medium">
+            <p class="featured-collection-card__count">
               {{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
             </p>
           </div>
         </a>
@@ -34,8 +33,6 @@
 {% schema %}
 {
   "name": "Featured Collections",
-  "tag": "section",
-  "class": "section",
   "settings": [
     {
       "type": "text",
@@ -50,11 +47,9 @@
       "default": "Explore our carefully curated range of organic beauty essentials"
     }
   ],
-  "presets": [
-    {
-      "name": "Featured Collections"
-    }
-  ]
+  "presets": [{
+    "name": "Featured Collections"
+  }]
 }
 {% endschema %}
 

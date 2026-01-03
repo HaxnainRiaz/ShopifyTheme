@@ -1,44 +1,38 @@
-<div class="product-card group">
-  <a href="{{ product.url | within: collection }}" class="block h-full">
-    <div class="bg-white rounded-2xl overflow-hidden shadow-soft hover:shadow-medium transition-all hover:-translate-y-1 h-full flex flex-col">
-      <div class="relative aspect-square overflow-hidden bg-neutral-gray">
-        {% if product.featured_image %}
-          <img
-            src="{{ product.featured_image | image_url: width: 500 }}"
-            alt="{{ product.featured_image.alt | escape }}"
-            class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
-            loading="lazy"
-            width="{{ product.featured_image.width }}"
-            height="{{ product.featured_image.height }}"
-          >
-        {% else %}
-          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
-        {% endif %}
-        {% if product.compare_at_price > product.price %}
-          <span class="absolute top-3 left-3 bg-green-100 text-green-800 text-xs font-medium px-3 py-1 rounded-full">
-            Sale
-          </span>
-        {% endif %}
-      </div>
-      <div class="p-5">
-        <h3 class="font-serif text-xl text-primary mb-1">{{ product.title }}</h3>
-        <p class="text-sm text-neutral-dark mb-3 line-clamp-2">
-          {{ product.description | strip_html | truncatewords: 15 }}
-        </p>
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="font-serif text-2xl text-primary">
-              {{ product.price | money }}
-            </span>
-            {% if product.compare_at_price > product.price %}
-              <span class="text-sm text-neutral-dark line-through">
-                {{ product.compare_at_price | money }}
-              </span>
-            {% endif %}
-          </div>
-        </div>
-      </div>
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-card__image-wrapper">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.featured_image.alt | escape }}" class="product-card__image" loading="lazy">
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card__image' }}
+    {% endif %}
+    
+    {% if product.compare_at_price > product.price %}
+      <span class="product-card__badge badge badge--success">Sale</span>
+    {% endif %}
+    
+    <div class="product-card__overlay">
+      <button type="button" class="button button--outline button--sm" onclick="event.preventDefault(); addToCart({{ product.selected_or_first_available_variant.id }}, 1);">
+        Add to Cart
+      </button>
+      <a href="{{ product.url }}" class="button button--outline button--sm">Quick View</a>
     </div>
-  </a>
-</div>
+  </div>
+  
+  <div class="product-card__content">
+    <h3 class="product-card__title">{{ product.title }}</h3>
+    <p class="product-card__description">{{ product.description | strip_html | truncatewords: 15 }}</p>
+    
+    <div class="product-card__price-wrapper">
+      <div>
+        <span class="product-card__price">{{ product.price | money }}</span>
+        {% if product.compare_at_price > product.price %}
+          <span class="product-card__compare-price">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+      {% unless product.available %}
+        <span class="badge badge--info">Out of Stock</span>
+      {% endunless %}
+    </div>
+  </div>
+</a>
 
