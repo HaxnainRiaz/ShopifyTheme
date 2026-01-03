@@ -1,0 +1,102 @@
+<div class="section-{{ section.id }}-padding">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 gradient-organic">
+    {% render 'section-heading', title: section.settings.title, subtitle: section.settings.subtitle %}
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {%- for block in section.blocks -%}
+        <div class="bg-white rounded-2xl p-8 text-center shadow-soft hover:shadow-medium transition-shadow" {{ block.shopify_attributes }}>
+          {% if block.settings.icon_svg != blank %}
+            <div class="text-secondary mb-4 flex justify-center">
+              {{ block.settings.icon_svg }}
+            </div>
+          {% endif %}
+          <h3 class="font-serif text-xl text-primary mb-3">{{ block.settings.title }}</h3>
+          <p class="text-neutral-dark">{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Philosophy",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Our Philosophy"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "What makes Luminell different—our commitment to natural, ethical beauty"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "philosophy_item",
+      "name": "Philosophy Item",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Icon SVG"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% Organic"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "All ingredients sourced from certified organic farms"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Philosophy",
+      "blocks": [
+        {
+          "type": "philosophy_item",
+          "settings": {
+            "title": "100% Organic",
+            "description": "All ingredients sourced from certified organic farms"
+          }
+        },
+        {
+          "type": "philosophy_item",
+          "settings": {
+            "title": "Cruelty-Free",
+            "description": "Never tested on animals, always compassionate"
+          }
+        },
+        {
+          "type": "philosophy_item",
+          "settings": {
+            "title": "Dermatologically Tested",
+            "description": "Safe for all skin types, including sensitive"
+          }
+        },
+        {
+          "type": "philosophy_item",
+          "settings": {
+            "title": "Sustainable",
+            "description": "Eco-friendly packaging and ethical sourcing"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

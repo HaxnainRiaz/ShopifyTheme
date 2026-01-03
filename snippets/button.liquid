@@ -1,0 +1,28 @@
+{%- liquid
+  assign variant_class = 'bg-primary text-white hover:bg-primary-dark'
+  if variant == 'secondary'
+    assign variant_class = 'bg-secondary text-primary hover:bg-secondary-dark'
+  elsif variant == 'outline'
+    assign variant_class = 'border-2 border-primary text-primary hover:bg-primary hover:text-white'
+  elsif variant == 'ghost'
+    assign variant_class = 'text-primary hover:bg-neutral-gray'
+  endif
+
+  assign size_class = 'px-6 py-3 text-base'
+  if size == 'sm'
+    assign size_class = 'px-4 py-2 text-sm'
+  elsif size == 'lg'
+    assign size_class = 'px-8 py-4 text-lg'
+  endif
+-%}
+
+{% if href %}
+  <a href="{{ href }}" class="inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed {{ variant_class }} {{ size_class }} {{ class }}">
+    {{ text }}
+  </a>
+{% else %}
+  <button type="{{ type | default: 'button' }}" class="inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed {{ variant_class }} {{ size_class }} {{ class }}">
+    {{ text }}
+  </button>
+{% endif %}
+

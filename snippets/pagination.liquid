@@ -1,0 +1,79 @@
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination-wrapper" role="navigation" aria-label="Pagination">
+    <ul class="pagination list-unstyled" role="list">
+      {%- if paginate.previous -%}
+        <li>
+          <a href="{{ paginate.previous.url }}" class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce">
+            <span aria-hidden="true">« Previous</span>
+            <span class="visually-hidden">Previous page</span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}
+          <li>
+            <a href="{{ part.url }}" class="pagination__item link" aria-label="Go to page {{ part.title }}">
+              {{ part.title }}
+            </a>
+          </li>
+        {%- else -%}
+          {%- if part.title == paginate.current_page -%}
+            <li>
+              <span class="pagination__item pagination__item--current" aria-current="page" aria-label="Page {{ part.title }}">
+                {{ part.title }}
+              </span>
+            </li>
+          {%- else -%}
+            <li>
+              <span class="pagination__item">{{ part.title }}</span>
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if paginate.next -%}
+        <li>
+          <a href="{{ paginate.next.url }}" class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce">
+            <span aria-hidden="true">Next »</span>
+            <span class="visually-hidden">Next page</span>
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}
+
+<style>
+  .pagination-wrapper {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  .pagination {
+    display: inline-flex;
+    list-style: none;
+    padding: 0;
+    gap: 0.5rem;
+  }
+
+  .pagination__item {
+    padding: 0.5rem 1rem;
+    border: 1px solid #F5F3F0;
+    border-radius: 0.5rem;
+    color: #0B2F26;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .pagination__item:hover {
+    background: #F5F3F0;
+  }
+
+  .pagination__item--current {
+    background: #0B2F26;
+    color: white;
+    border-color: #0B2F26;
+  }
+</style>
+

@@ -1,0 +1,21 @@
+{%- liquid
+  assign align_class = 'text-center'
+  if align == 'left'
+    assign align_class = 'text-left'
+  elsif align == 'right'
+    assign align_class = 'text-right'
+  endif
+-%}
+
+<div class="mb-12 {{ align_class }} {{ class }}">
+  <h2 class="font-serif text-4xl md:text-5xl text-primary mb-4">
+    {{ title }}
+  </h2>
+  {% if subtitle %}
+    <p class="text-lg text-neutral-dark max-w-2xl {% if align == 'center' %}mx-auto{% endif %}">
+      {{ subtitle }}
+    </p>
+  {% endif %}
+  {{ content }}
+</div>
+

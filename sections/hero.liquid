@@ -1,0 +1,101 @@
+<div class="hero-section relative h-screen flex items-center justify-center overflow-hidden">
+  {% if section.settings.image != blank %}
+    <div class="absolute inset-0 z-0">
+      <img
+        src="{{ section.settings.image | image_url: width: 1920 }}"
+        alt="{{ section.settings.image.alt | escape }}"
+        class="object-cover w-full h-full"
+        loading="eager"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/40"></div>
+    </div>
+  {% else %}
+    <div class="absolute inset-0 z-0 bg-gradient-to-r from-primary to-primary-dark"></div>
+  {% endif %}
+  
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+    <h1 class="font-serif text-5xl md:text-7xl mb-6">
+      {{ section.settings.title | default: "Nature's Beauty, Refined" }}
+    </h1>
+    <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto text-white/90">
+      {{ section.settings.subtitle | default: "Discover the transformative power of organic ingredients in our premium beauty collection" }}
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      {% if section.settings.button_text != blank %}
+        <a href="{{ section.settings.button_link | default: '/collections/all' }}" class="inline-flex items-center justify-center px-8 py-4 bg-secondary text-primary font-medium rounded-xl hover:bg-secondary-dark transition-colors">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+      {% if section.settings.secondary_button_text != blank %}
+        <a href="{{ section.settings.secondary_button_link }}" class="inline-flex items-center justify-center px-8 py-4 bg-white/10 border-2 border-white text-white font-medium rounded-xl hover:bg-white hover:text-primary transition-colors">
+          {{ section.settings.secondary_button_text }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Nature's Beauty, Refined"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Discover the transformative power of organic ingredients in our premium beauty collection"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}
+
